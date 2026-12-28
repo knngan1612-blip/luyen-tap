@@ -444,12 +444,12 @@ const reuse=q=>new Set(q.key).size<q.key.length;
 const meta=q=>`<span class="pill">${TY[q.type]}</span> ${q.lv?esc(LV[q.lv]||q.lv):''}`;
 // câu nhiều đáp án luôn hiện số đáp án cần chọn
 const stemH=q=>esc(q.type==='multi'&&!tagN(q.stem)?q.stem+' '+tagOf(q.key.length):q.stem).replace(TAGP,m=>`<span class="cn">${m}</span>`);
-function sheet(){const s=S.ses,T=s.qs.map((_,i)=>stat(s,i)),n=k=>T.filter(t=>t===k).length,ms=missed(s).length;
-  return `<div class="sh"><h3>Phiếu trả lời</h3><div class="lg">${s.mode==='test'?`<span class="st-an">Đã làm ${n('an')}</span>`:`<span class="st-ok">Đúng ${n('ok')}</span><span class="st-no">Sai ${n('no')}</span>`}<span class="st-un">Chưa làm ${n('un')}</span></div>${s.mode!=='test'&&!n('un')&&ms?`<button class="b p" data-a="finredo">Luyện tập lại ${ms} câu sai</button>`:''}</div>`+s.qs.map((x,i)=>{const q=x.q,a=s.ans[i],ck=s.chk[i],g=ck&&grade(q,a);let b;
+function sheet(){const s=S.ses,T=s.qs.map((_,i)=>s.mode!=='test'&&s.first[i]&&!s.first[i].ok?'no':stat(s,i)),n=k=>T.filter(t=>t===k).length,ms=missed(s).length;
+  return `<div class="sh"><h3>Phiếu trả lời</h3><div class="lg">${s.mode==='test'?`<span class="st-an">Đã làm ${n('an')}</span>`:`<span class="st-ok">Đúng ${n('ok')}</span><span class="st-no">Sai ${n('no')}</span>`}<span class="st-un">Chưa làm ${n('un')}</span></div>${s.mode!=='test'&&s.chk.every(Boolean)&&ms?`<button class="b p" data-a="finredo">Luyện tập lại ${ms} câu sai</button>`:''}</div>`+s.qs.map((x,i)=>{const q=x.q,a=s.ans[i],ck=s.chk[i],g=ck&&grade(q,a);let b;
   if(q.type==='single'||q.type==='multi')b=x.ord.map((o,j)=>{const on=q.type==='single'?a===o:(a||[]).includes(o);return `<span class="bb ${on?(ck?(q.key.includes(o)?'g':'r'):'f'):''}">${AZ[j]}</span>`}).join('');
   else if(q.type==='tf')b=x.ord.map((o,j)=>{const v=(a||{})[o];return `<span class="bb ${v==null?'':ck?(v===q.key[o]?'g':'r'):'f'}">${v==null?'abcdefgh'[j]:v?'Đ':'S'}</span>`}).join('');
   else if(q.type==='match')b=q.L.map((_,j)=>{const v=(a||{})[j];return `<span class="bb ${v==null?'':ck?(v===q.key[j]?'g':'r'):'f'}">${j+1}</span>`}).join('');
-  else b=`<span class="ln ${norm(a)?'f':''}"></span>`;const w1=s.first[i]&&!s.first[i].ok&&T[i]!=='no';
+  else b=`<span class="ln ${norm(a)?'f':''}"></span>`;const w1=s.mode!=='test'&&T[i]==='no'&&stat(s,i)!=='no';
   return `<button class="q st-${T[i]}" data-a="go" data-id="${i}" data-k="g${i}" aria-current="${i===s.i}" aria-label="Câu ${i+1}, ${{ok:'đúng',no:'sai',un:'chưa làm',an:'đã làm'}[T[i]]}"><span class="no">${i+1}</span>${b}${w1?'<span class="fl w1">Sai lần 1</span>':''}${s.flag[i]?'<span class="fl">Xem lại</span>':''}</button>`}).join('')}
 const clock=()=>{const s=S.ses;return fmtT(s.lim?s.lim-s.el:s.el)};
 function vSes(){const s=up(S.ses),x=s.qs[s.i],q=x.q,a=s.ans[s.i],lock=s.chk[s.i],g=grade(q,a),end=s.i===s.qs.length-1,pr=s.mode==='practice',ms=missed(s).length,all=pr&&s.chk.every(Boolean),n=s.qs.length;
