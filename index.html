@@ -580,5 +580,5 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
+<div id="off" role="status" style="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);box-sizing:border-box;padding:9px 16px;border-radius:99px;background:#c2e7a8;color:#22303c;font:600 14px 'Be Vietnam Pro',sans-serif;pointer-events:none;z-index:99" hidden></div><script>(async()=>{const e=document.getElementById('off'),say=(t,c,n)=>{e.textContent=t;e.style.background=c;e.hidden=false;clearTimeout(e.t);if(n)e.t=setTimeout(()=>e.hidden=true,n)};if(!('serviceWorker'in navigator))return;try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;if(await caches.match('./'))say(navigator.onLine?'Đã lưu vào máy, mất mạng vẫn mở được':'Đang dùng khi không có mạng','#c2e7a8',9000)}catch(x){say('Trình duyệt này chưa lưu được app, hãy mở link bằng Chrome hoặc Safari','#fbe695',12000)}})()</script></body>
 </html>
