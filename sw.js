@@ -1,5 +1,5 @@
-// lưu cả app vào máy ở lần mở đầu; có mạng thì lấy bản mới, mất mạng thì dùng bản đã lưu
-const C='luyen-tap-2',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./'))))});
+// mở ngay từ bản đã lưu trong máy; có bản mới thì tải ngầm rồi thay
+const C='luyen-tap-f24989162f',F=["./", "de.json", "mammoth.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "f/be-vietnam-pro-latin-400.woff2", "f/be-vietnam-pro-latin-500.woff2", "f/be-vietnam-pro-latin-600.woff2", "f/be-vietnam-pro-latin-700.woff2", "f/be-vietnam-pro-latin-800.woff2", "f/be-vietnam-pro-vietnamese-400.woff2", "f/be-vietnam-pro-vietnamese-500.woff2", "f/be-vietnam-pro-vietnamese-600.woff2", "f/be-vietnam-pro-vietnamese-700.woff2", "f/be-vietnam-pro-vietnamese-800.woff2", "f/roboto-mono-latin-400.woff2", "f/roboto-mono-vietnamese-400.woff2"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('luyen-tap-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;e.respondWith(caches.open(C).then(c=>c.match(q.mode==='navigate'?'./':q,{ignoreSearch:true})).then(r=>r||fetch(q)))});
